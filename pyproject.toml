@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slotbook"
+version = "0.1.0"
+description = "Self-hosted delivery time-slot booking API with capacity limits, cut-offs and blackout dates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["delivery", "scheduling", "time-slots", "booking", "fastapi"]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "tzdata>=2024.1; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+slotbook = "slotbook.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

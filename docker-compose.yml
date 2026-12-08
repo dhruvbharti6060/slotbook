@@ -1,0 +1,14 @@
+services:
+  slotbook:
+    build: .
+    env_file: .env
+    environment:
+      SLOTBOOK_DB: /data/slotbook.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - slotbook-data:/data
+    restart: unless-stopped
+
+volumes:
+  slotbook-data:
